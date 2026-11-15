@@ -252,3 +252,8 @@ round, 1UP 200, at 1500), MSX2+ and turbo R (Lode Runner +: in its levels).
   filter history, the frame buffer); a memfs bug found by the disk test
   (a seek answered with the position, where upstream answers 0, so every
   disk read failed). Tests as above.
+- 2026-11-15: the owner's answers before publishing (owner, 2026-11-15):
+  publish it; the turbo R stays tested on MSX2-level games only (its R800
+  not exercised by a game of its own), as the owner chose; Shattered Decks
+  stays documented as not starting here and untried in upstream
+  RetroArch; the default machine stays the MSX2 with the user's BIOS.
