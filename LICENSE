@@ -1,0 +1,86 @@
+MIT License
+
+Copyright (c) 2026 Sergio Martin and the Chimera contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+What this licence covers, and what it does not
+
+The text above covers this repository's own files: the adapter, the file
+system and the test runners under waterbox/, the build files, the
+documents, and the test program generator under tests/.
+
+The patch under patches/ is a change to blueMSX-libretro and is under
+blueMSX's licence, the GNU General Public License version 2 or later.
+
+blueMSX-libretro (extern/bluemsx, https://github.com/libretro/blueMSX-libretro;
+blueMSX by Daniel Vik and the blueMSX team, the libretro port by its
+contributors) is under the GNU General Public License version 2 or later,
+except for the parts listed in its license.txt and below. The GPL's text is
+licenses/GPL-2.0.txt.
+
+The built package (bluemsx.chimeraCore) is blueMSX-libretro with this patch
+and this adapter. It contains, compiled in:
+
+- blueMSX's own code: GPL-2.0-or-later.
+- The YM2413, YMF262 and YMF278 sound chips from openMSX: GPL-2.0-or-later.
+- Four sound chip files that came from MAME and carry no licence in
+  blueMSX's copy. Their authors later released the same code in MAME:
+    Src/SoundChips/Fmopl.c (Tatsuyuki Satoh, Jarek Burczynski) and
+    Src/SoundChips/Ymdeltat.c (Jarek Burczynski): GPL-2.0-or-later, as
+      fmopl.cpp and ymdeltat.cpp in MAME 0.230;
+    Src/SoundChips/MameYM2151.c (Jarek Burczynski): GPL-2.0-or-later, as
+      ym2151.cpp in MAME 0.220;
+    Src/SoundChips/MameVLM5030.c (Tatsuyuki Satoh): BSD-3-Clause, as
+      vlm5030.cpp in MAME.
+  blueMSX's license.txt also lists Fmopl.c and Ymdeltat.c as GPL (from
+  fMSX-SDL). The owner accepted this reading on 2026-11-15.
+- zlib and minizip: the zlib licence. libretro-common: MIT.
+- The V9938 command engine by Alex Wulms (Src/VideoChips/V9938.c),
+  compiled in unmodified. Its header says, verbatim:
+
+      This command engine may be used in any MSX emulator. It does not
+      matter under which conditions that the emulator gets distributed. Be
+      it open-source or closed-source. Be it commercially or free-of-charge.
+
+      This command engine may not be used in any other kind of softwares.
+      Using this command engine is at own risk. The author is not
+      responsible nor liable for any damages that may occur intentionally
+      or unintentionally from it's usage.
+
+  That limit on use ("may not be used in any other kind of softwares") is a
+  restriction the GPL does not allow, so this file's terms are not
+  compatible with the GPL that covers the rest of the package. The owner
+  accepted them on 2026-11-15 (docs/PLAN.md), as RetroArch's own blueMSX
+  core ships the same file. licenses/V9938-NOTICE.txt says the same and
+  travels in the package.
+
+And, as data:
+
+- blueMSX's machine descriptions (config.ini) for the seven machines this
+  core offers, and its software databases (msxromdb.xml, msxsysromdb.xml,
+  msxcaswavdb.xml): part of blueMSX, GPL-2.0-or-later.
+- C-BIOS 0.23, the free MSX BIOS, for its three machines: BSD-2-Clause, its
+  text in Machines/MSX - C-BIOS/cbios.txt.
+
+The package contains no BIOS of Microsoft's or of any maker, and no game.
+The user brings them. blueMSX-libretro's own repository carries some
+manufacturers' ROMs in its system folder; none of them is built into the
+package.

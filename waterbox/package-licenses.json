@@ -1,0 +1,78 @@
+{
+  "package": "bluemsx",
+  "effectiveTerms": "GPL-2.0-or-later, with the V9938 command engine under its own terms (licenses/V9938-NOTICE.txt)",
+  "commercialUse": "allowed under the GPL; the V9938 command engine's terms also allow commercial use in an MSX emulator",
+  "note": "The core is blueMSX-libretro (GPL-2.0-or-later, with parts under other terms listed below) with this repository's patches (GPL-2.0-or-later) and integration (MIT). The V9938 command engine by Alex Wulms is compiled in unmodified under its own terms, which allow its use in any MSX emulator but forbid other uses; that limit is not compatible with the GPL, and the owner accepted it on 2026-11-15 (docs/PLAN.md). Built in as data: blueMSX's machine descriptions and software databases, and C-BIOS 0.23 (BSD-2-Clause). The package contains no BIOS of Microsoft's or of any maker, and no game: the user supplies them.",
+  "components": [
+    {
+      "name": "chimera-core-bluemsx (integration)",
+      "license": "MIT, and GPL-2.0-or-later for patches/",
+      "url": "https://github.com/ToolAssisted-run/chimera-core-bluemsx",
+      "commit": "{selfCommit}",
+      "file": "LICENSE",
+      "sourceUrl": "https://github.com/ToolAssisted-run/chimera-core-bluemsx/archive/{commit}.tar.gz"
+    },
+    {
+      "name": "blueMSX-libretro (blueMSX by Daniel Vik and the blueMSX team, and the libretro port)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/libretro/blueMSX-libretro",
+      "commit": "{submodule:extern/bluemsx}",
+      "file": "extern/bluemsx/license.txt",
+      "sourceUrl": "https://github.com/libretro/blueMSX-libretro/archive/{commit}.tar.gz"
+    },
+    {
+      "name": "The GNU General Public License, version 2",
+      "license": "GPL-2.0-or-later",
+      "url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "file": "licenses/GPL-2.0.txt"
+    },
+    {
+      "name": "V9938 command engine by Alex Wulms (in blueMSX, unmodified)",
+      "license": "LicenseRef-V9938-MSX-emulators-only",
+      "url": "https://github.com/libretro/blueMSX-libretro/blob/master/Src/VideoChips/V9938.c",
+      "file": "licenses/V9938-NOTICE.txt"
+    },
+    {
+      "name": "YM2413, YMF262 and YMF278 emulation from openMSX (in blueMSX)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://openmsx.org/",
+      "file": "licenses/GPL-2.0.txt"
+    },
+    {
+      "name": "fmopl and ymdeltat by Tatsuyuki Satoh and Jarek Burczynski (in blueMSX; GPL-2.0+ in MAME 0.230)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/mamedev/mame/blob/mame0230/src/devices/sound/fmopl.cpp",
+      "file": "licenses/GPL-2.0.txt"
+    },
+    {
+      "name": "YM2151 by Jarek Burczynski (in blueMSX as MameYM2151.c; GPL-2.0+ in MAME 0.220)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/mamedev/mame/blob/mame0220/src/devices/sound/ym2151.cpp",
+      "file": "licenses/GPL-2.0.txt"
+    },
+    {
+      "name": "VLM5030 by Tatsuyuki Satoh (in blueMSX as MameVLM5030.c; BSD-3-Clause in MAME)",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/mamedev/mame/blob/master/src/devices/sound/vlm5030.cpp",
+      "file": "licenses/VLM5030-BSD-3-Clause.txt"
+    },
+    {
+      "name": "zlib 1.x and minizip (in blueMSX-libretro)",
+      "license": "Zlib",
+      "url": "https://zlib.net/",
+      "file": "licenses/zlib.txt"
+    },
+    {
+      "name": "libretro-common (in blueMSX-libretro)",
+      "license": "MIT",
+      "url": "https://github.com/libretro/libretro-common",
+      "file": "licenses/libretro-common-MIT.txt"
+    },
+    {
+      "name": "C-BIOS 0.23 (built in, for the three C-BIOS machines)",
+      "license": "BSD-2-Clause",
+      "url": "http://cbios.sourceforge.net/",
+      "file": "extern/bluemsx/system/bluemsx/Machines/MSX - C-BIOS/cbios.txt"
+    }
+  ]
+}

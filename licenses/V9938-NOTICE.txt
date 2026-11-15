@@ -1,0 +1,32 @@
+The V9938 command engine in blueMSX (extern/bluemsx/Src/VideoChips/V9938.c and V9938.h),
+by Alex Wulms. blueMSX's license.txt lists it as "Alex Wulms - Freeware".
+The terms, quoted verbatim from the head of V9938.c:
+
+/*****************************************************************************
+**
+** This command engine may be used in any MSX emulator. It does not matter 
+** under which conditions that the emulator gets distributed. Be it open-
+** source or closed-source. Be it commercially or free-of-charge.
+** 
+** This command engine may not be used in any other kind of softwares.
+** Using this command engine is at own risk. The author is not responsible 
+** nor liable for any damages that may occur intentionally or unintentionally 
+** from it's usage.
+**
+******************************************************************************
+*/
+
+What this means for this package, in plain words:
+
+- The file is compiled unmodified into the package, as the libretro port
+  ships it. This core has no patch to it.
+- Its terms allow its use in any MSX emulator, distributed under any
+  conditions, open source or closed, commercial or free of charge. They do
+  not say that it may be modified, and they forbid its use in any other kind
+  of software.
+- That limit on use is a restriction the GNU General Public License does
+  not allow on top of itself. So this file is not under terms compatible
+  with the GPL that covers the rest of blueMSX, and the package cannot
+  claim that every part of it is GPL software.
+- The owner of chimera-core-bluemsx accepted these terms on 2026-11-15, as
+  RetroArch's own blueMSX core does, and recorded it in docs/PLAN.md.

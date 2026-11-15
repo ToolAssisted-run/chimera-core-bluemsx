@@ -1,0 +1,57 @@
+{
+  "_comment": "The kinds of file a project of this core holds; Chimera's New Project window is built from it. Any of a cartridge, two disks and a tape, or none (the machine starts its BASIC).",
+  "slots": [
+    {
+      "id": "cart",
+      "title": "slot.cart",
+      "min": 0,
+      "max": 1,
+      "formats": [
+        "rom",
+        "mx1",
+        "mx2",
+        "ri",
+        "zip"
+      ],
+      "help": "slot.cart.help"
+    },
+    {
+      "id": "disk1",
+      "title": "slot.disk1",
+      "min": 0,
+      "max": 1,
+      "formats": [
+        "dsk"
+      ],
+      "help": "slot.disk.help"
+    },
+    {
+      "id": "disk2",
+      "title": "slot.disk2",
+      "min": 0,
+      "max": 1,
+      "formats": [
+        "dsk"
+      ],
+      "help": "slot.disk.help"
+    },
+    {
+      "id": "tape",
+      "title": "slot.tape",
+      "min": 0,
+      "max": 1,
+      "formats": [
+        "cas"
+      ],
+      "help": "slot.tape.help"
+    },
+    {
+      "id": "savedata",
+      "title": "slot.savedata",
+      "min": 0,
+      "max": 16,
+      "formats": [],
+      "help": "slot.savedata.help"
+    }
+  ]
+}

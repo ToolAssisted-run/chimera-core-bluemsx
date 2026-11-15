@@ -1,0 +1,5 @@
+build/
+*.tga
+waterbox/tests/work/
+waterbox/tests/local-shots/
+tests/roms-local/

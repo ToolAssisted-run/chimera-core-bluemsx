@@ -1,0 +1,150 @@
+diff --git a/Src/Board/Board.c b/Src/Board/Board.c
+index 3857b67..e980cd6 100644
+--- a/Src/Board/Board.c
++++ b/Src/Board/Board.c
+@@ -386,7 +386,12 @@ void boardCaptureStop() {
+     cap.state = CAPTURE_IDLE;
+ }
+ 
++/* chimera: called at every read of the machine's controls (the keyboard
++ * matrix, the joystick ports), for lag frames and input-poll callbacks */
++void (*bluemsx_input_read_hook)(void) = NULL;
++
+ UInt8 boardCaptureUInt8(UInt8 logId, UInt8 value) {
++    if (bluemsx_input_read_hook) bluemsx_input_read_hook();
+     if (cap.state == CAPTURE_REC) {
+         rleEncAdd(logId, value);
+         if (rleEncEof()) {
+diff --git a/Src/Board/MSX.c b/Src/Board/MSX.c
+index df8b21b..41d6429 100644
+--- a/Src/Board/MSX.c
++++ b/Src/Board/MSX.c
+@@ -60,6 +60,13 @@ static RTC*            rtc;
+ static UInt8*          msxRam;
+ static UInt32          msxRamSize;
+ static UInt32          msxRamStart;
++
++/* chimera: the main RAM, for the memory tools */
++UInt8* msxGetRam(UInt32* size)
++{
++    if (size) *size = msxRamSize;
++    return msxRam;
++}
+ static UInt32          z80Frequency;
+ 
+ void msxSetCpu(int mode)
+diff --git a/Src/IoDevice/RTC.c b/Src/IoDevice/RTC.c
+index f3d5a77..a5566f3 100644
+--- a/Src/IoDevice/RTC.c
++++ b/Src/IoDevice/RTC.c
+@@ -316,6 +316,17 @@ void rtcSetDeterministicTime(int enable)
+     rtcDeterministicTime = enable;
+ }
+ 
++/* chimera: the second (since 1970-01-01 00:00:00 UTC) the clock starts at,
++ * used instead of the fixed epoch when set (rtcStartTimeSet) */
++static int rtcStartTimeSet = 0;
++static long long rtcStartTime = 0;
++
++void rtcSetStartTime(long long seconds)
++{
++    rtcStartTime = seconds;
++    rtcStartTimeSet = 1;
++}
++
+ RTC* rtcCreate(int enable, char* cmosName)
+ {
+     DebugCallbacks dbgCallbacks = { getDebugInfo, NULL, NULL, NULL };
+@@ -354,6 +365,27 @@ RTC* rtcCreate(int enable, char* cmosName)
+             rtc->months   = 0;
+             rtc->years    = 5;
+             rtc->leapYear = 1;
++            if (rtcStartTimeSet) {
++                /* civil date from days since 1970 (UTC), integers only */
++                long long t    = rtcStartTime < 0 ? 0 : rtcStartTime;
++                long long days = t / 86400, secs = t % 86400;
++                long long z = days + 719468, era = z / 146097;
++                long long doe = z - era * 146097;
++                long long yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
++                long long doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
++                long long mp  = (5 * doy + 2) / 153;
++                long long d   = doy - (153 * mp + 2) / 5 + 1;
++                long long m   = mp < 10 ? mp + 3 : mp - 9;
++                long long y   = yoe + era * 400 + (m <= 2);
++                rtc->seconds  = (int)(secs % 60);
++                rtc->minutes  = (int)(secs / 60 % 60);
++                rtc->hours    = (int)(secs / 3600);
++                rtc->dayWeek  = (int)((days + 4) % 7);
++                rtc->days     = (int)d - 1;
++                rtc->months   = (int)m - 1;
++                rtc->years    = (int)(y - 1980);
++                rtc->leapYear = (int)(y % 4);
++            }
+         }
+         else {
+             struct tm* tm;
+diff --git a/Src/SoundChips/OpenMsxYM2413_2.cpp b/Src/SoundChips/OpenMsxYM2413_2.cpp
+index 7807365..b966983 100644
+--- a/Src/SoundChips/OpenMsxYM2413_2.cpp
++++ b/Src/SoundChips/OpenMsxYM2413_2.cpp
+@@ -321,6 +321,8 @@ OpenYM2413_2::Patch::Patch(int n, const UINT8* data)
+ 
+ OpenYM2413_2::Slot::Slot(bool type)
+ {
++	// chimera: outputs 2-4 are kept across a reset; they start at 0
++	output[2] = output[3] = output[4] = 0;
+ 	reset(type);
+ }
+ 
+@@ -572,6 +574,11 @@ OpenYM2413_2::OpenYM2413_2(const string& name_, short volume, const UINT32& time
+ 	for (int i = 0; i < 0x40; ++i) {
+ 		reg[i] = 0; // avoid UMR
+ 	}
++	// chimera: the output filter's history starts at silence, not at
++	// whatever the memory held (patches/0001)
++	for (int i = 0; i < 5; ++i) {
++		in[i] = 0;
++	}
+ 
+ 	for (int i = 0; i < 9; ++i) {
+ 		// TODO cleanup
+diff --git a/Src/VideoChips/VDP.c b/Src/VideoChips/VDP.c
+index 8e5400d..dc16f8b 100644
+--- a/Src/VideoChips/VDP.c
++++ b/Src/VideoChips/VDP.c
+@@ -2306,3 +2306,11 @@ void vdpCreate(VdpConnector connector, VdpVersion version, VdpSyncMode sync, int
+ }
+ 
+ 
++
++/* chimera: the video RAM, for the memory tools */
++UInt8* vdpGetVram(int* size)
++{
++    if (theVdp == NULL) { if (size) *size = 0; return NULL; }
++    if (size) *size = theVdp->vramSize;
++    return theVdp->vram;
++}
+diff --git a/libretro.c b/libretro.c
+index 1086338..a0f258b 100644
+--- a/libretro.c
++++ b/libretro.c
+@@ -93,6 +93,8 @@ int overlayTimer = -1;
+ static int osk_select_prev = 0;
+ 
+ static void reevaluate_variables_io_sound(bool setToMixer);
++/* chimera: set by the frontend, called once a frame with the event map */
++void (*bluemsx_input_hook)(int *events) = NULL;
+ static void check_variables(bool can_change_machine_type);
+ 
+ void retro_set_video_refresh(retro_video_refresh_t cb) { video_cb = cb; }
+@@ -1728,6 +1730,10 @@ void retro_run(void)
+       }
+    }
+ 
++   /* chimera: the frontend's own controls replace the libretro mapping */
++   if (bluemsx_input_hook)
++      bluemsx_input_hook(eventMap);
++
+    /* OSK: intercept D-pad/A/B from game, inject pressed keys */
+    if (vkbd_active && !is_coleco && (!is_sega || is_sega_kb)) {
+       int osk_k;

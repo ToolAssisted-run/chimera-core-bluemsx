@@ -1,0 +1,3 @@
+[submodule "extern/bluemsx"]
+	path = extern/bluemsx
+	url = https://github.com/libretro/blueMSX-libretro.git
