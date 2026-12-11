@@ -129,7 +129,8 @@ and the turbo R, and disks and tapes on all four.
   buffer is never cleared (the adapter clears it after loading).
 - **Turbo** skips only the conversion of blueMSX's frame buffer to BGRA;
   the video chip still draws every line (its frame buffer is part of the
-  machine and of every savestate).
+  machine and of every savestate). The converted picture and its size are
+  in no savestate (2026-12-11, in the log below).
 - **The wire**: 0 Reset, 1-6 joystick 1, 7-12 joystick 2, then the 93
   keys in blueMSX's key-code order. Reset is the machine's reset switch
   (blueMSX's soft reset). The keyboard is named by the international MSX
@@ -257,3 +258,21 @@ round, 1UP 200, at 1500), MSX2+ and turbo R (Lode Runner +: in its levels).
   not exercised by a game of its own), as the owner chose; Shattered Decks
   stays documented as not starting here and untried in upstream
   RetroArch; the default machine stays the MSX2 with the user's BIOS.
+- 2026-12-11: the picture handed to Chimera (`g_video`) and its size
+  (`g_vwidth`, `g_vheight`) are `ECL_INVISIBLE`, in no state. A Turbo seek
+  runs frames without drawing them and stores states on the way; those
+  states held the last picture drawn before the seek, and states stored
+  after the same frames drawn held their own, so the two were not the same
+  bytes and TAStudio's state history check reported them as bad. The three
+  are output only: each frame drawn converts the whole picture again from
+  blueMSX's frame buffer, which stays in the state. Every core's test script
+  runs Chimera's check for this (user-decided, 2026-12-10):
+  `engine:turbo-states` runs `chimera-run --check-turbo-states 200,400,600`
+  on the test cartridge's project (C-BIOS MSX2). Measured on jaffanator01
+  with Chimera 009340d4: before, every frame differed in `g_video` and in
+  the page holding `g_vwidth` and `g_vheight`; after, all three are the
+  same, in 1.2 s for 4 runs of 600 frames. A state at frame 600 is 514,322
+  bytes before and after. Broken on purpose (`g_video` back in the state),
+  the test fails naming `g_video`. Arkanoid on the C-BIOS MSX2, 600 frames
+  with nothing pressed, from a local folder: the same at frames 200, 400
+  and 600. No other machine or game was tried for this.

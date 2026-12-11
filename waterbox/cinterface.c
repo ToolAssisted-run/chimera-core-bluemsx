@@ -178,8 +178,15 @@ static size_t g_fpitch;
 
 #define VIDEO_W 640
 #define VIDEO_H 480
-static uint32_t g_video[VIDEO_W * VIDEO_H];
-static int g_vwidth = 272, g_vheight = 240;
+/* The picture handed to Chimera and its size are in no state: a frame run
+ * without drawing, as a Turbo seek runs it, leaves them as they were, so a
+ * state stored after one held the last picture drawn and was not the same
+ * bytes as one stored after the same frames drawn (Chimera's
+ * --check-turbo-states). Nothing reads them back: each frame drawn converts
+ * the whole picture again from blueMSX's frame buffer, which stays in the
+ * state. */
+ECL_INVISIBLE static uint32_t g_video[VIDEO_W * VIDEO_H];
+ECL_INVISIBLE static int g_vwidth = 272, g_vheight = 240;
 /* Turbo: the frontend's choice for the moment, not part of the machine. */
 ECL_INVISIBLE static int g_render = 1;
 

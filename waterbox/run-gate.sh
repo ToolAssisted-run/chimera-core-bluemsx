@@ -335,8 +335,17 @@ if [ -n "${CHIMERA_ROOT:-}" ] && [ -x "$runner" ] && [ -f "$package" ]; then
 	else
 		report "engine:input-polls" FAIL "inputPolls=${polls:-missing} frames=${frames:-?} lagFrames=${lags:-?}, or counting moved Main RAM: $(tail -1 "$work/polls.log" 2> /dev/null)"
 	fi
+	# Chimera's turbo states check: a state stored after frames run without
+	# drawing, as a Turbo seek runs them, is the one stored after them drawn
+	if "$runner" --project "$work/e.chimeraProject" "$package" --files "$content" \
+		--check-turbo-states 200,400,600 > "$work/turbo.log" 2>&1; then
+		report "engine:turbo-states" PASS "states stored at frames 200, 400 and 600 run without drawing are the ones stored drawing them"
+	else
+		report "engine:turbo-states" FAIL "$(grep -c ': the same' "$work/turbo.log") of 3 the same; differs in $(sed -n 's/^turbo-states   0x[0-9a-f]*, [^:]*: //p' "$work/turbo.log" | sort -u | paste -sd ';')"
+	fi
 else
 	report "engine:input-polls" SKIP "needs CHIMERA_ROOT with build/meson-linux/chimera-run and build/Cores/bluemsx.chimeraCore"
+	report "engine:turbo-states" SKIP "needs CHIMERA_ROOT with build/meson-linux/chimera-run and build/Cores/bluemsx.chimeraCore"
 fi
 
 echo ""
